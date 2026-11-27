@@ -26,11 +26,13 @@ jobs:
       - name: Compilar
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: main.tex
+          root_file: |
+            main-backend.tex
+            main-datascience.tex
 
       - name: Publicar release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$GITHUB_REF_NAME" build/main.pdf --title "Artefato" --notes "Gerado a partir de $GITHUB_SHA" --verify-tag
+          gh release create "$GITHUB_REF_NAME" build/main-backend.pdf build/main-datascience.pdf --title "Artefato" --notes "Gerado a partir de $GITHUB_SHA" --verify-tag

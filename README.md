@@ -33,14 +33,16 @@ make watch
 make clean
 ```
 
-O PDF é gerado em `build/main.pdf`.
+Os PDFs são gerados em `build/main-backend.pdf` e `build/main-datascience.pdf`.
 
 ## Estrutura
 
 ```
-main.tex           documento principal
+main-backend.tex       currículo backend/fullstack
+main-datascience.tex  currículo data science
 preamble.tex       pacotes e configurações
-sections/          uma seção por arquivo
+sections/          seções compartilhadas e variantes por versão
+sections/experiencia/ e sections/projetos/   uma entrada por arquivo
 figures/           imagens (já configurado em \graphicspath)
 tables/            tabelas
 bib/               arquivos .bib
@@ -69,8 +71,8 @@ Depois adicione `\usepackage[brazilian]{babel}` em `preamble.tex`.
 ## CI
 
 O workflow roda apenas ao subir uma tag cujo commit esteja na `main`. Ele
-compila `main.tex` com a action `xu-cheng/latex-action` e cria uma release com
-o título "Artefato" e o `main.pdf` anexado:
+compila `main-backend.tex` e `main-datascience.tex` com a action `xu-cheng/latex-action` e cria uma release com
+o título "Artefato" e os dois PDFs anexados:
 
 ```bash
 git tag v1.0.0
