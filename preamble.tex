@@ -48,3 +48,7 @@
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}[label=$\bullet$]}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+% Versão do currículo: \def\versao{backend} ou \def\versao{ds}, definida em cada main-*.tex.
+% \onlyfor{ds}{...} só compõe o conteúdo na versão indicada.
+\newcommand{\onlyfor}[2]{\def\tmpversao{#1}\ifx\tmpversao\versao #2\fi}

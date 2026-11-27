@@ -1,10 +1,16 @@
-.PHONY: all watch clean
+.PHONY: all watch watch-backend watch-datascience clean
 
 all:
 	latexmk
 
 watch:
-	latexmk -pvc
+	$(MAKE) -j2 watch-backend watch-datascience
+
+watch-backend:
+	latexmk -pvc main-backend.tex
+
+watch-datascience:
+	latexmk -pvc main-datascience.tex
 
 clean:
 	latexmk -C
