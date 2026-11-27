@@ -2,6 +2,7 @@
   {Agrupamento de Jogos da Steam}{Nov. 2025 -- Dez. 2025}
   {UFES, Introdução à Ciência de Dados}{\href{https://github.com/paulosergioamorim/datasci-games-clustering}{GitHub}}
   \resumeItemListStart
-    \item {Análise de dados de jogos da Steam para verificar a relação entre a descrição e os gêneros dos jogos, com limpeza de texto, TF-IDF, algoritmos de agrupamento e avaliação dos agrupamentos}
-    \item {\textbf{Stack:} Python, Pandas, KMeans, PCA, LSA, SVD, TF-IDF, Stemming, Matplotlib}
+    \item {Agrupamento de descrições de jogos da Steam (TF-IDF + LSA) com KMeans (k = 22) e clustering hierárquico aglomerativo (corte em 23 grupos, definido pelo dendrograma), para verificar a relação entre descrição e gêneros}
+    \item {Silhouette próxima de zero indicou grupos pouco separados; o corte do dendrograma evitou ~40 grupos excessivamente específicos, que pareciam bons pelas métricas mas fugiam do domínio}
+    \item {\textbf{Stack:} Python, Pandas, KMeans, Agglomerative Clustering, PCA, LSA, SVD, TF-IDF, Stemming, Matplotlib}
   \resumeItemListEnd
